@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>ResumeIQ – AI Resume Tool</title>
+  <link rel="stylesheet" href="css/style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    /* RESET */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+    }
+
+    /* BODY + FOOTER BOTTOM FIX */
+    body {
+      background: white;
+      color: #333;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* HEADER / NAVBAR */
+    header {
+      background: linear-gradient(90deg, #1e3c72, #2a5298);
+      color: white;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      font-size: 24px;
+    }
+
+    .logo img {
+      height: 38px;
+      cursor: pointer;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav a {
+      color: white;
+      margin-left: 20px;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    header {
+      flex-wrap: wrap;
+      /* mobile pe wrap ho jaye */
+      padding: 15px 20px;
+    }
+
+    .logo {
+      flex: 1;
+      /* logo left align */
+    }
+
+    nav {
+      flex: 2;
+      display: flex;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      margin: 5px 10px;
+      /* thoda gap mobile ke liye */
+    }
+
+    /* HERO */
+    .hero {
+      padding: 70px 30px;
+      text-align: center;
+      background: #e9efff;
+    }
+
+    .hero h2 {
+      font-size: 36px;
+      color: #1e3c72;
+    }
+
+    .hero p {
+      font-size: 18px;
+      margin-top: 10px;
+    }
+
+    .hero {
+      padding: 50px 20px;
+      /* mobile ke liye padding kam */
+    }
+
+    .hero h2 {
+      font-size: 28px;
+      /* mobile friendly */
+    }
+
+    .hero p {
+      font-size: 16px;
+    }
+
+    .btn {
+      padding: 10px 18px;
+      font-size: 14px;
+    }
+
+    /* BUTTON */
+    .btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 12px 22px;
+      background: #2a5298;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+    }
+
+    /* SECTION */
+    section {
+      padding: 60px 40px;
+    }
+
+    section h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #2a5298;
+      font-size: 30px;
+    }
+
+    /* CARDS */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background: #e9efff;
+      padding: 25px;
+      border-radius: 14px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+    }
+
+    .cards {
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+    }
+
+    section {
+      padding: 40px 20px;
+    }
+
+    /* FORM */
+    input,
+    textarea {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    input,
+    textarea,
+    button {
+      font-size: 14px;
+      padding: 10px;
+    }
+
+    /* For screens less than 600px */
+    @media screen and (max-width: 600px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      nav {
+        justify-content: flex-start;
+        width: 100%;
+      }
+
+      nav a {
+        margin: 8px 0;
+      }
+
+      .hero h2 {
+        font-size: 24px;
+      }
+
+      .hero p {
+        font-size: 14px;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+        /* single column on mobile */
+      }
+
+      input,
+      textarea,
+      button {
+        width: 100%;
+      }
+    }
+
+    /* FOOTER */
+    footer {
+      background: #1e3c72;
+      color: #ccc;
+      padding: 20px;
+      text-align: center;
+      margin-top: auto;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <!-- LOGO -->
+    <div class="logo">
+      <svg width="160" height="40" viewBox="0 0 160 40" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <!-- LOGO GRADIENT (LIGHT BLUE – NAVBAR SE ALAG) -->
+          <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" style="stop-color:#5dade2" />
+            <stop offset="100%" style="stop-color:#85c1e9" />
+          </linearGradient>
+        </defs>
+
+        <!-- ICON -->
+        <rect x="2" y="4" rx="6" ry="6" width="32" height="32" fill="url(#logoGrad)" />
+        <text x="18" y="27" text-anchor="middle" font-size="18" fill="white" font-weight="bold">R</text>
+
+        <!-- TEXT -->
+        <text x="45" y="27" font-size="22" font-weight="600" fill="white">
+          Resume<tspan fill="#e3f2fd">IQ</tspan>
+        </text>
+      </svg>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="analyzer.html">Analyzer</a>
+      <a href="cover-letter.html">Cover Letter</a>
+    </nav>
+  </header>
+
+
+  <div class="hero">
+    <h2>AI Resume Analyzer</h2>
+    <p>Improve your resume and generate cover letters easily</p>
+    <a href="analyzer.html" class="btn">Try Now</a>
+  </div>
+
+  <section>
+    <h2>Features</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Resume Analysis</h3>
+        <p>Check missing skills and improve resume quality.</p>
+      </div>
+      <div class="card">
+        <h3>Cover Letter</h3>
+        <p>Generate professional cover letters instantly.</p>
+      </div>
+      <div class="card">
+        <h3>Student Friendly</h3>
+        <p>No login, no payment, easy to use.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 ResumeIQ | BCA Student | Saloni Gupta
+  </footer>
+
+</body>
+
+</html>

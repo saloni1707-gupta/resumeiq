@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Resume Builder | ResumeIQ</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif
+        }
+
+        body {
+            background: #f2f4f8;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column
+        }
+
+        header {
+            background: linear-gradient(90deg, #1e3c72, #2a5298);
+            color: #fff;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between
+        }
+
+        header h1 {
+            font-size: 24px;
+        }
+
+        .logo img {
+            height: 38px;
+            cursor: pointer;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav a {
+            color: #fff;
+            margin-left: 20px;
+            text-decoration: none
+        }
+
+        header {
+            flex-wrap: wrap;
+            /* mobile pe wrap ho jaye */
+            padding: 15px 20px;
+        }
+
+        .logo {
+            flex: 1;
+            /* logo left align */
+        }
+
+        nav {
+            flex: 2;
+            display: flex;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            margin: 5px 10px;
+            /* thoda gap mobile ke liye */
+        }
+
+        .hero {
+            padding: 50px 20px;
+            /* mobile ke liye padding kam */
+        }
+
+        .hero h2 {
+            font-size: 28px;
+            /* mobile friendly */
+        }
+
+        .hero p {
+            font-size: 16px;
+        }
+
+        .btn {
+            padding: 10px 18px;
+            font-size: 14px;
+        }
+
+
+        section {
+            max-width: 800px;
+            margin: auto;
+            padding: 40px
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0
+        }
+
+        i {
+            color: #2a5298;
+            margin-right: 6px;
+        }
+
+
+        button {
+            padding: 12px 20px;
+            background: #2a5298;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer
+        }
+
+        .card {
+            background: #fff;
+            padding: 25px;
+            margin-top: 30px;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, .1)
+        }
+
+        .cards {
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        section {
+            padding: 40px 20px;
+        }
+
+        input,
+        textarea,
+        button {
+            font-size: 14px;
+            padding: 10px;
+        }
+
+        /* For screens less than 600px */
+        @media screen and (max-width: 600px) {
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            nav {
+                justify-content: flex-start;
+                width: 100%;
+            }
+
+            nav a {
+                margin: 8px 0;
+            }
+
+            .hero h2 {
+                font-size: 24px;
+            }
+
+            .hero p {
+                font-size: 14px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+                /* single column on mobile */
+            }
+
+            input,
+            textarea,
+            button {
+                width: 100%;
+            }
+        }
+
+        footer {
+            margin-top: auto;
+            background: #1e3c72;
+            color: #ccc;
+            text-align: center;
+            padding: 15px
+        }
+
+        img {
+            max-width: 120px;
+            border-radius: 50%;
+            margin-bottom: 10px
+        }
+
+        ul {
+            margin-left: 20px
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <!-- LOGO -->
+        <div class="logo">
+            <svg width="160" height="40" viewBox="0 0 160 40" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <!-- LOGO GRADIENT (LIGHT BLUE – NAVBAR SE ALAG) -->
+                    <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" style="stop-color:#5dade2" />
+                        <stop offset="100%" style="stop-color:#85c1e9" />
+                    </linearGradient>
+                </defs>
+
+                <!-- ICON -->
+                <rect x="2" y="4" rx="6" ry="6" width="32" height="32" fill="url(#logoGrad)" />
+                <text x="18" y="27" text-anchor="middle" font-size="18" fill="white" font-weight="bold">R</text>
+
+                <!-- TEXT -->
+                <text x="45" y="27" font-size="22" font-weight="600" fill="white">
+                    Resume<tspan fill="#e3f2fd">IQ</tspan>
+                </text>
+            </svg>
+        </div>
+
+        <!-- NAVBAR -->
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="analyzer.html">Analyzer</a>
+            <a href="cover-letter.html">Cover Letter</a>
+        </nav>
+    </header>
+
+
+    <section>
+        <h2>Resume Builder</h2>
+
+        <input type="file" id="photo">
+        <input id="name" placeholder="Full Name">
+        <input id="email" placeholder="Email">
+        <input id="phone" placeholder="Phone Number">
+
+        <textarea id="summary" placeholder="Profile Summary"></textarea>
+        <textarea id="skills" placeholder="Skills (comma separated)"></textarea>
+        <textarea id="education" placeholder="Education details"></textarea>
+        <textarea id="experience" placeholder="Experience / Internship"></textarea>
+
+        <button onclick="buildResume()">Generate Resume</button>
+
+        <div id="resumeOutput" class="card"></div>
+        <button onclick="downloadPDF()">Download PDF</button>
+    </section>
+
+    <footer>© ResumeIQ | Saloni Gupta </footer>
+
+
+    <script>
+        let photoData = "";
+
+        document.getElementById("photo").addEventListener("change", function () {
+            const file = this.files[0];
+            const reader = new FileReader();
+            reader.onload = () => photoData = reader.result;
+            reader.readAsDataURL(file);
+        });
+
+        function buildResume() {
+            const name = document.getElementById("name").value;
+            const email = document.getElementById("email").value;
+            const phone = document.getElementById("phone").value;
+            const summary = document.getElementById("summary").value;
+            const skills = document.getElementById("skills").value.split(",");
+            const education = document.getElementById("education").value;
+            const experience = document.getElementById("experience").value;
+
+            window.resumeData = {
+                name, email, phone, summary, skills, education, experience, photo: photoData
+            };
+
+            document.getElementById("resumeOutput").innerHTML = `
+  ${photoData ? `<img src="${photoData}">` : ""}
+  <h3>${name}</h3>
+
+  <p style="color:#555">
+    <i class="fa-solid fa-envelope"></i> ${email} &nbsp;&nbsp;
+    <i class="fa-solid fa-phone"></i> ${phone}
+  </p>
+
+  <h4>Profile</h4>
+  <p>${summary.replace(/\n/g, "<br>")}</p>
+
+  <h4>Skills</h4>
+  <ul>${skills.map(s => `<li>${s.trim()}</li>`).join("")}</ul>
+
+  <h4>Education</h4>
+  <p>${education.replace(/\n/g, "<br>")}</p>
+
+  <h4>Experience</h4>
+  <p>${experience.replace(/\n/g, "<br>")}</p>
+`;
+        }
+        function downloadPDF() {
+            if (!window.resumeData) {
+                alert("Generate resume first");
+                return;
+            }
+
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+
+            let y = 20;
+
+            // PHOTO (top first)
+            if (resumeData.photo) {
+                doc.addImage(resumeData.photo, "JPEG", 85, y, 40, 40);
+                y += 50;
+            }
+
+            // NAME
+            doc.setFontSize(20);
+            doc.text(resumeData.name, 105, y, { align: "center" });
+            y += 8;
+
+            // EMAIL & PHONE WITH ICONS
+            doc.setFontSize(11);
+            doc.text(`📧 ${resumeData.email}`, 105, y, { align: "center" });
+            y += 6;
+            doc.text(`📞 ${resumeData.phone}`, 105, y, { align: "center" });
+
+            y += 15;
+
+            // PROFILE
+            doc.setFontSize(14);
+            doc.text("PROFILE", 20, y);
+            y += 5;
+            doc.line(20, y, 190, y);
+            y += 8;
+
+            doc.setFontSize(11);
+            doc.text(resumeData.summary, 20, y, { maxWidth: 170 });
+            y += 20;
+
+            // SKILLS
+            doc.setFontSize(14);
+            doc.text("SKILLS", 20, y);
+            y += 5;
+            doc.line(20, y, 190, y);
+            y += 8;
+
+            doc.setFontSize(11);
+            resumeData.skills.forEach(skill => {
+                doc.text("• " + skill, 25, y);
+                y += 6;
+            });
+
+            y += 10;
+
+            // EDUCATION
+            doc.setFontSize(14);
+            doc.text("EDUCATION", 20, y);
+            y += 5;
+            doc.line(20, y, 190, y);
+            y += 8;
+
+            doc.setFontSize(11);
+            doc.text(resumeData.education, 20, y, { maxWidth: 170 });
+            y += 15;
+
+            // EXPERIENCE
+            doc.setFontSize(14);
+            doc.text("EXPERIENCE", 20, y);
+            y += 5;
+            doc.line(20, y, 190, y);
+            y += 8;
+
+            doc.setFontSize(11);
+            doc.text(resumeData.experience, 20, y, { maxWidth: 170 });
+
+            doc.save("ResumeIQ.pdf");
+        }
+    </script>
+
+</body>
+
+</html>
